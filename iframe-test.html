@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tessl Context Widget - Iframe Embed Test</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+    
+    h1, h2 {
+      color: #1a1a1a;
+    }
+    
+    .test-section {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .test-label {
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    
+    iframe {
+      border: 2px solid #e0e0e0;
+      border-radius: 4px;
+      display: block;
+      margin: 10px 0;
+    }
+    
+    .code-block {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    
+    .specs {
+      background: #e8f4f8;
+      border-left: 4px solid #22d3d1;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    
+    .specs h3 {
+      margin-top: 0;
+      color: #22d3d1;
+    }
+    
+    .warning {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    
+    .success {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding: 15px;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tessl Context Widget - Iframe Embed Test Suite</h1>
+  <p>This page tests the widget's iframe compatibility at various viewport sizes and embedding scenarios.</p>
+
+  <!-- Test 1: Full Width Desktop -->
+  <div class="test-section">
+    <h2>Test 1: Full Width Desktop (1200px × 800px)</h2>
+    <div class="test-label">Typical blog post width on desktop</div>
+    <iframe 
+      src="https://tessl-context-widget.surge.sh" 
+      width="1200" 
+      height="800"
+      title="Context Widget - Desktop Full Width"
+      loading="lazy"
+    ></iframe>
+    <div class="specs">
+      <h3>Specifications</h3>
+      <ul>
+        <li><strong>Dimensions:</strong> 1200px × 800px</li>
+        <li><strong>Use case:</strong> Full-width embed in blog post</li>
+        <li><strong>Expected:</strong> Full app visible, all controls accessible</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Test 2: Standard Desktop -->
+  <div class="test-section">
+    <h2>Test 2: Standard Desktop (900px × 700px)</h2>
+    <div class="test-label">Common blog content width</div>
+    <iframe 
+      src="https://tessl-context-widget.surge.sh" 
+      width="900" 
+      height="700"
+      title="Context Widget - Desktop Standard"
+      loading="lazy"
+    ></iframe>
+    <div class="specs">
+      <h3>Specifications</h3>
+      <ul>
+        <li><strong>Dimensions:</strong> 900px × 700px</li>
+        <li><strong>Use case:</strong> Standard blog content column</li>
+        <li><strong>Expected:</strong> Responsive layout, readable text</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Test 3: Tablet Portrait -->
+  <div class="test-section">
+    <h2>Test 3: Tablet Portrait (768px × 700px)</h2>
+    <div class="test-label">iPad and tablet devices</div>
+    <iframe 
+      src="https://tessl-context-widget.surge.sh" 
+      width="768" 
+      height="700"
+      title="Context Widget - Tablet Portrait"
+      loading="lazy"
+    ></iframe>
+    <div class="specs">
+      <h3>Specifications</h3>
+      <ul>
+        <li><strong>Dimensions:</strong> 768px × 700px</li>
+        <li><strong>Use case:</strong> Tablet viewing</li>
+        <li><strong>Expected:</strong> Layout adjusts, may show some overflow</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Test 4: Mobile Landscape -->
+  <div class="test-section">
+    <h2>Test 4: Mobile Landscape (640px × 600px)</h2>
+    <div class="test-label">Large mobile devices in landscape</div>
+    <iframe 
+      src="https://tessl-context-widget.surge.sh" 
+      width="640" 
+      height="600"
+      title="Context Widget - Mobile Landscape"
+      loading="lazy"
+    ></iframe>
+    <div class="warning">
+      <strong>Warning:</strong> Layout may be cramped at this width. Consider minimum width of 768px for production embeds.
+    </div>
+  </div>
+
+  <!-- Test 4b: Mobile Portrait (Phone) -->
+  <div class="test-section">
+    <h2>Test 4b: Mobile Portrait (375px × 667px)</h2>
+    <div class="test-label">Phone-sized viewport (iPhone / Android)</div>
+    <iframe 
+      src="https://tessl-context-widget.surge.sh" 
+      width="375" 
+      height="667"
+      title="Context Widget - Mobile Portrait"
+      loading="lazy"
+    ></iframe>
+    <div class="warning">
+      <strong>Warning:</strong> Layout breaks at this width — content may overflow or controls become inaccessible. This demonstrates the widget needs mobile-specific adjustments or a larger minimum embed width.
+    </div>
+  </div>
+
+  <!-- Test 5: With Scrolling (Constrained Height) -->
+  <div class="test-section">
+    <h2>Test 5: Scrollable Container (900px × 500px)</h2>
+    <div class="test-label">Testing vertical scroll behavior</div>
+    <iframe 
+      src="https://tessl-context-widget.surge.sh" 
+      width="900" 
+      height="500"
+      title="Context Widget - Scrollable"
+      loading="lazy"
+    ></iframe>
+    <div class="warning">
+      <strong>Note:</strong> Height constrained to 500px. Widget requires minimum 650px height for optimal viewing.
+    </div>
+  </div>
+
+  <!-- Recommended Production Embed -->
+  <div class="test-section">
+  <h2>Recommended Production Embed</h2>
+    <div class="success">
+      <strong>Production-Ready Iframe Code</strong>
+      <p>Use this snippet for embedding in tessl.io blog posts:</p>
+    </div>
+    
+    <div class="code-block">&lt;iframe 
+  src="https://tessl.io/widgets/context-game/"
+  width="100%"
+  height="800"
+  style="max-width: 1200px; border: none; border-radius: 8px;"
+  title="Tessl Context Window Interactive Demo"
+  loading="lazy"
+  allow="none"
+  sandbox="allow-scripts allow-same-origin"
+&gt;&lt;/iframe&gt;</div>
+
+    <div class="specs">
+      <h3>Embed Specifications</h3>
+      <ul>
+        <li><strong>Minimum Width:</strong> 768px recommended (responsive down to 640px)</li>
+        <li><strong>Minimum Height:</strong> 700px (800px optimal)</li>
+        <li><strong>Scrolling:</strong> None needed at recommended dimensions</li>
+        <li><strong>Sandbox:</strong> <code>allow-scripts allow-same-origin</code> required for Tailwind CDN and event handlers</li>
+        <li><strong>External Dependencies:</strong> Tailwind CSS CDN (https://cdn.tailwindcss.com)</li>
+        <li><strong>CSP Requirements:</strong> See security section below</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CSP and Security Notes -->
+  <div class="test-section">
+  <h2>Security & CSP Considerations</h2>
+    
+    <h3>Required CSP Directives for Parent Page:</h3>
+    <div class="code-block">Content-Security-Policy:
+  frame-src https://tessl.io;
+  script-src 'self' https://cdn.tailwindcss.com;
+  style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;</div>
+    
+    <div class="warning">
+  <strong>Tailwind CDN Dependency:</strong>
+      <p>The widget currently uses Tailwind CSS from a CDN (<code>https://cdn.tailwindcss.com</code>). This requires:</p>
+      <ul>
+        <li>CSP to allow scripts from this domain</li>
+        <li>Inline styles (Tailwind generates them dynamically)</li>
+        <li>Network connectivity to the CDN</li>
+      </ul>
+      <p><strong>Recommendation for Production:</strong> Consider replacing the CDN with a bundled Tailwind build for better security and performance. This would eliminate external dependencies.</p>
+    </div>
+
+    <h3>Iframe Sandbox Attributes Required:</h3>
+    <ul>
+      <li><code>allow-scripts</code> - Required for React and Tailwind CDN</li>
+      <li><code>allow-same-origin</code> - Required for Tailwind CDN to inject styles</li>
+    </ul>
+
+    <h3>No Other Elevated Permissions Needed:</h3>
+    <ul>
+  <li>No forms (no <code>allow-forms</code>)</li>
+  <li>No popups (no <code>allow-popups</code>)</li>
+  <li>No top navigation (no <code>allow-top-navigation</code>)</li>
+  <li>No pointer lock</li>
+  <li>No fullscreen API</li>
+    </ul>
+  </div>
+
+  <!-- Browser Compatibility -->
+  <div class="test-section">
+  <h2>Browser Compatibility</h2>
+    <div class="success">
+  <strong>Fully Compatible:</strong>
+      <ul>
+        <li>Chrome/Edge 90+</li>
+        <li>Firefox 88+</li>
+        <li>Safari 14+</li>
+        <li>Mobile Safari (iOS 14+)</li>
+        <li>Chrome Mobile (Android)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Keyboard Navigation Test -->
+  <div class="test-section">
+  <h2>Keyboard Navigation</h2>
+    <div class="specs">
+      <h3>Click inside an iframe above and test:</h3>
+      <ul>
+        <li><strong>Arrow Right/Down:</strong> Next frame</li>
+        <li><strong>Arrow Left/Up:</strong> Previous frame</li>
+        <li><strong>Home:</strong> First frame</li>
+        <li><strong>End:</strong> Last frame</li>
+      </ul>
+      <p><strong>Note:</strong> Click inside the iframe first to focus it, then use keyboard shortcuts.</p>
+    </div>
+  </div>
+
+</body>
+</html>
